@@ -21,6 +21,16 @@ VALUES
 ON CONFLICT (key) DO UPDATE
 SET value = EXCLUDED.value;
 
+INSERT INTO public.consent_version (version, consent_text, requires_reconciliation)
+VALUES (
+  'LOCAL-TEST-1',
+  'Development fixture only. Replace with approved consent wording before production use.',
+  true
+)
+ON CONFLICT (version) DO UPDATE
+SET consent_text = EXCLUDED.consent_text,
+    requires_reconciliation = EXCLUDED.requires_reconciliation;
+
 -- Non-production fixture for local development only.
 INSERT INTO public.content_item (
   id, item_type, title, slug, state, version_no, working_copy
