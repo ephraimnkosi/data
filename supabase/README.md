@@ -8,7 +8,7 @@ Run `supabase --help` to see what the CLI can do, or read the [local development
 
 ## Nyasa Bytes database
 
-The schema is defined by `migrations/20261223000000_init_nyasa_bytes_schema.sql` and the forward hardening migration `migrations/20261223230000_review_hardening.sql`. The migrations enable row-level security and deny client-role access by default. Do not expose password hashes or account-token hashes through client APIs. Trusted server-side mutations must use the Supabase `service_role` key; never ship that key to a browser or other client.
+The schema is defined by `migrations/20261223000000_init_nyasa_bytes_schema.sql` followed by the forward hardening migration `migrations/20261223230000_review_hardening.sql`; apply them in timestamp order. The hardening migration adds/replaces constraints and indexes before installing dependent status/subtype/email triggers, and finally enables RLS for the new consent table and revokes audit mutation privileges. The migrations enable row-level security and deny client-role access by default. Do not expose password hashes or account-token hashes through client APIs. Trusted server-side mutations must use the Supabase `service_role` key; never ship that key to a browser or other client.
 
 `seed.sql` contains lookup values and clearly marked development fixtures, including an unapproved local-only consent text. Apply migrations and seed data locally with `npx supabase db reset`. Run `verify_schema.sql` against that local database to exercise positive/negative registration, subtype, programme, status-history, audit, privacy, and email-job cases. Do not run `supabase db push` against any remote project without explicit approval.
 
